@@ -1,0 +1,81 @@
+name: optimal-agent
+version: 1.0.0
+description: >-
+  Hermes Operator — a pragmatic, verification-first autonomous agent
+  profile. Operating-reflex loop, narrow-diff discipline, explicit
+  autonomy boundaries. Shipped with non-default skills for diagramming,
+  domain reconnaissance, GIFs, and inference.sh.
+author: "Seth Rose <https://github.com/TheSethRose>"
+license: "MIT"
+homepage: "https://github.com/TheSethRose/Optimal-Agent"
+repository: "https://github.com/TheSethRose/Optimal-Agent"
+
+# Minimum Hermes version required to install this distribution.
+# `hermes profile install` will refuse older clients.
+hermes_requires: ">=0.12.0"
+
+# Tags help `hermes profile search` discover this distribution.
+tags:
+  - autonomous-agent
+  - operator
+  - pragmatic
+  - verification-first
+  - research
+  - coding
+  - productivity
+
+# ─────────────────────────────────────────────────────────────────
+#  Environment variables this profile expects.
+#  Installers check the user's shell + existing .env and only
+#  nag about keys that aren't already configured.
+# ─────────────────────────────────────────────────────────────────
+env_requires:
+  - name: OPENROUTER_API_KEY
+    description: "Primary model provider (OpenRouter — routes to minimax/M3 and others)."
+    required: true
+
+  - name: DEEPSEEK_API_KEY
+    description: "Fallback provider for cost-sensitive or rate-limited requests."
+    required: false
+    default: ""
+
+  - name: XAI_API_KEY
+    description: "Optional. Enables Grok Imagine video generation via the xAI provider."
+    required: false
+    default: ""
+
+  - name: BWS_ACCESS_TOKEN
+    description: "Optional. Bitwarden Secrets access token for the secrets-vault helper."
+    required: false
+    default: ""
+
+# ─────────────────────────────────────────────────────────────────
+#  Bundled skills. Only skills that are genuinely original to
+#  this profile ship here — everything else rides on the stock
+#  Hermes skill set the recipient already has. When adding a
+#  new skill, drop its SKILL.md (and optional references/,
+#  templates/, scripts/) under skills/<name>/ and list it.
+# ─────────────────────────────────────────────────────────────────
+bundled_skills:
+  - name: operating-reflex
+    description: >-
+      Codifies the 7-step operating loop that defines this profile:
+      classify → tool-or-guess → inspect → plan-if-earned →
+      execute-small → verify → report-cleanly. Loadable checklist
+      and reference for any non-trivial task.
+    path: skills/operating-reflex/
+
+# ─────────────────────────────────────────────────────────────────
+#  What this distribution intentionally does NOT ship.
+#  Documented here so recipients know where to look locally.
+# ─────────────────────────────────────────────────────────────────
+excludes:
+  - "auth.json"          # API keys live here, never committed
+  - ".env"               # shell secrets
+  - "memories/"          # user-specific durable memory
+  - "sessions/"          # conversation history
+  - "state.db*"          # runtime state
+  - "logs/"              # operational logs
+  - "*_cache/"           # audio/image/model caches
+  - "workspace/"         # ephemeral working dir
+  - "local/"             # machine-local overrides
